@@ -24,33 +24,35 @@ public class StarCollector {
         final InputLoader loader = new InputLoader();
         final List<RedTile> redTileList = loader.loadInputToRedTileList(fileName);
         final AreaCalculator areaCalculator = new AreaCalculator();
-        final List<Rectangle> rectangleList = areaCalculator.generateRectangleList(redTileList);
+        List<Rectangle> elligableRectangleList = areaCalculator.generateRectangleList(redTileList);
 
         int originalRectangleListSize = 0;
         int newRectangleListSize = 0;
+
         do {
-            originalRectangleListSize = rectangleList.size();
-            rectangleList.stream().filter(rectangle -> rectangle.containsRedTile(redTileList))
-                                  .filter(rectangle -> {
-                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.leftTop(), redTileList) || !rectangle.containsRedTile(rectangle.leftTop())) {
-                                          return true;
-                                      }
-                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.rightTop(), redTileList) || !rectangle.containsRedTile(rectangle.rightTop())) {
-                                          return true;
-                                      }
-                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.rightBottom(), redTileList) || !rectangle.containsRedTile(rectangle.rightBottom())) {
-                                          return true;
-                                      }
-                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.leftBottom(), redTileList) || !rectangle.containsRedTile(rectangle.leftBottom())) {
-                                          return true;
-                                      }
-                                      return false;
-                                  });
-            newRectangleListSize = rectangleList.size();
-        }while(originalRectangleListSize != newRectangleListSize);
+            originalRectangleListSize = elligableRectangleList.size();
 
-        rectangleList.sort(Comparator.comparingDouble((Rectangle area) -> area.calculateRectangleSpan()).reversed());
+            elligableRectangleList = ElligableFilter.removeRectangleWhichContainsRedTiles(elligableRectangleList, redTileList);
+//            elligableRectangleList = elligableRectangleList.stream().filter(rectangle -> rectangle.containsRedTile(redTileList))
+//                                  .filter(rectangle -> {
+//                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.leftTop(), redTileList) || !rectangle.containsRedTile(rectangle.leftTop())) {
+//                                          return true;
+//                                      }
+//                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.rightTop(), redTileList) || !rectangle.containsRedTile(rectangle.rightTop())) {
+//                                          return true;
+//                                      }
+//                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.rightBottom(), redTileList) || !rectangle.containsRedTile(rectangle.rightBottom())) {
+//                                          return true;
+//                                      }
+//                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.leftBottom(), redTileList) || !rectangle.containsRedTile(rectangle.leftBottom())) {
+//                                          return true;
+//                                      }
+//                                      return false;
+//                                  }).toList();
+        } while(originalRectangleListSize != elligableRectangleList.size());
 
-        return rectangleList.getFirst().calculateRectangleSpan();
+        elligableRectangleList.sort(Comparator.comparingDouble((Rectangle area) -> area.calculateRectangleSpan()).reversed());
+
+        return elligableRectangleList.getFirst().calculateRectangleSpan();
     }
 }

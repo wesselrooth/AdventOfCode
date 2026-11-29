@@ -31,9 +31,8 @@ public record Rectangle (RedTile leftTop, RedTile rightBottom, RedTile rightTop,
     }
 
     public boolean containsRedTile(List<RedTile> redTileList) {
-
-        for (RedTile current : redTileList) {
-            if (containsRedTile(current)) {
+        for (RedTile point : redTileList) {
+            if (containsRedTile(point)) {
                 return true;
             };
         }
@@ -42,29 +41,24 @@ public record Rectangle (RedTile leftTop, RedTile rightBottom, RedTile rightTop,
 
     public boolean containsRedTile(RedTile current) {
         int insideSquareCount = 0;
-        if (current.getX() == 7 && current.getY() == 2) {
-            System.out.print("stop");
-        }
-        if ( (current.getX() >= leftTop().getX()) & (current.getY() >= leftTop().getY()) ) {
+
+        if ( (current.getX() > leftTop().getX()) & (current.getY() > leftTop().getY()) ) {
             insideSquareCount++;
         }
 
-        if ( (current.getX() <= rightTop().getX()) & (current.getY() >= rightTop().getY()) ) {
+        if ( (current.getX() < rightTop().getX()) & (current.getY() > rightTop().getY()) ) {
             insideSquareCount++;
         }
 
-        if ( (current.getX() <= rightBottom().getX()) & (current.getY() <= rightBottom().getY()) ) {
+        if ( (current.getX() < rightBottom().getX()) & (current.getY() < rightBottom().getY()) ) {
             insideSquareCount++;
         }
 
-        if ( (current.getX() >= leftBottom().getX()) & (current.getY() <= rightBottom().getY()) ) {
+        if ( (current.getX() > leftBottom().getX()) & (current.getY() < rightBottom().getY()) ) {
             insideSquareCount++;
         }
 
-        if (insideSquareCount == 4){
-            return true;
-        }
-        return false;
+        return insideSquareCount == 4;
     }
 
     public boolean isOnConnectingLines(RedTile point) {
