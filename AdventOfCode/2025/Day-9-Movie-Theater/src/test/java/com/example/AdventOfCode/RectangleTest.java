@@ -18,15 +18,11 @@ class RectangleTest {
     @BeforeEach
     void setUp() {
         RedTile leftTop = new RedTile(1, 1);
-        RedTile rightTop = new RedTile(5, 1);
         RedTile rightBottom = new RedTile(5, 5);
-        RedTile leftBottom = new RedTile(1, 5);
 
         rectangle = new Rectangle(
                 leftTop,
-                rightBottom,
-                rightTop,
-                leftBottom
+                rightBottom
         );
     }
 

@@ -2,7 +2,14 @@ package com.example.AdventOfCode;
 
 import java.util.List;
 
-public record Rectangle (RedTile leftTop, RedTile rightBottom, RedTile rightTop, RedTile leftBottom) {
+public class Rectangle {
+
+    private final RedTile leftTop;
+    private final RedTile rightBottom;
+    private final RedTile rightTop;
+    private final RedTile leftBottom;
+    private boolean elligable = false;
+
 
     public Rectangle(RedTile pointOne, RedTile pointTwo) {
         this(
@@ -25,6 +32,13 @@ public record Rectangle (RedTile leftTop, RedTile rightBottom, RedTile rightTop,
         );
     }
 
+    private Rectangle(RedTile pointOne, RedTile pointTwo, RedTile pointThree, RedTile pointFour) {
+        leftTop = pointOne;
+        rightBottom = pointTwo;
+        rightTop = pointThree;
+        leftBottom = pointFour;
+    }
+
     public long calculateRectangleSpan() {
         AreaCalculator areaCalculator = new AreaCalculator();
         return areaCalculator.calculateRectangle(leftTop, rightBottom);
@@ -42,19 +56,19 @@ public record Rectangle (RedTile leftTop, RedTile rightBottom, RedTile rightTop,
     public boolean containsRedTile(RedTile current) {
         int insideSquareCount = 0;
 
-        if ( (current.getX() > leftTop().getX()) & (current.getY() > leftTop().getY()) ) {
+        if ( (current.getX() > leftTop.getX()) & (current.getY() > leftTop.getY()) ) {
             insideSquareCount++;
         }
 
-        if ( (current.getX() < rightTop().getX()) & (current.getY() > rightTop().getY()) ) {
+        if ( (current.getX() < rightTop.getX()) & (current.getY() > rightTop.getY()) ) {
             insideSquareCount++;
         }
 
-        if ( (current.getX() < rightBottom().getX()) & (current.getY() < rightBottom().getY()) ) {
+        if ( (current.getX() < rightBottom.getX()) & (current.getY() < rightBottom.getY()) ) {
             insideSquareCount++;
         }
 
-        if ( (current.getX() > leftBottom().getX()) & (current.getY() < rightBottom().getY()) ) {
+        if ( (current.getX() > leftBottom.getX()) & (current.getY() < rightBottom.getY()) ) {
             insideSquareCount++;
         }
 
@@ -78,19 +92,19 @@ public record Rectangle (RedTile leftTop, RedTile rightBottom, RedTile rightTop,
     }
 
     private boolean onTopLine (RedTile point) {
-        return point.getY() == leftTop().getY() && point.getY() == rightTop().getY() && point.getX() >= leftTop().getX() && point.getX() <= rightTop().getX();
+        return point.getY() == leftTop.getY() && point.getY() == rightTop.getY() && point.getX() >= leftTop.getX() && point.getX() <= rightTop.getX();
     }
 
     private boolean onBottomLine(RedTile point) {
-        return point.getY() == leftBottom().getY() && point.getY() == rightBottom().getY() && point.getX() >= leftBottom().getX() &&  point.getX() <= rightBottom().getX();
+        return point.getY() == leftBottom.getY() && point.getY() == rightBottom.getY() && point.getX() >= leftBottom.getX() &&  point.getX() <= rightBottom.getX();
     }
 
     private boolean onLeftLine(RedTile point) {
-        return point.getX() == leftTop().getX() && point.getX() == leftBottom().getX() && point.getY() >= leftTop().getY() && point.getY() <= leftBottom().getY();
+        return point.getX() == leftTop.getX() && point.getX() == leftBottom.getX() && point.getY() >= leftTop.getY() && point.getY() <= leftBottom.getY();
     }
 
     private boolean onRightLine(RedTile point) {
-        return point.getX() == rightTop().getX() && point.getX() == rightBottom().getX() && point.getY() >= rightTop().getY() && point.getY() <= rightBottom().getY();
+        return point.getX() == rightTop.getX() && point.getX() == rightBottom.getX() && point.getY() >= rightTop.getY() && point.getY() <= rightBottom.getY();
     }
 
     public boolean pointIsOnGreenTileLine(RedTile point, List<RedTile> redTileList) {
@@ -121,6 +135,25 @@ public record Rectangle (RedTile leftTop, RedTile rightBottom, RedTile rightTop,
             return false;
         }
         return ((point.getY() >= current.getY() || point.getY() <= next.getY()) || (point.getY() <= current.getY() || point.getY() >= next.getY()));
+    }
+
+    public RedTile getLeftTop() {
+        return leftTop;
+    }
+    public RedTile getRightBottom() {
+        return rightBottom;
+    }
+    public RedTile getLeftBottom() {
+        return leftBottom;
+    }
+    public RedTile getRightTop() {
+        return rightTop;
+    }
+    public void setElligable(boolean elligable) {
+        this.elligable  = elligable;
+    }
+    public boolean isElligable() {
+        return elligable;
     }
 
 }

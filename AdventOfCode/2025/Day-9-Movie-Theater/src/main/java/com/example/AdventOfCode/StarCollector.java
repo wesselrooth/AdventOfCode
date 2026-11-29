@@ -27,28 +27,15 @@ public class StarCollector {
         List<Rectangle> elligableRectangleList = areaCalculator.generateRectangleList(redTileList);
 
         int originalRectangleListSize = 0;
-        int newRectangleListSize = 0;
 
         do {
             originalRectangleListSize = elligableRectangleList.size();
 
             elligableRectangleList = ElligableFilter.removeRectangleWhichContainsRedTiles(elligableRectangleList, redTileList);
-//            elligableRectangleList = elligableRectangleList.stream().filter(rectangle -> rectangle.containsRedTile(redTileList))
-//                                  .filter(rectangle -> {
-//                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.leftTop(), redTileList) || !rectangle.containsRedTile(rectangle.leftTop())) {
-//                                          return true;
-//                                      }
-//                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.rightTop(), redTileList) || !rectangle.containsRedTile(rectangle.rightTop())) {
-//                                          return true;
-//                                      }
-//                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.rightBottom(), redTileList) || !rectangle.containsRedTile(rectangle.rightBottom())) {
-//                                          return true;
-//                                      }
-//                                      if (!rectangle.pointIsOnGreenTileLine(rectangle.leftBottom(), redTileList) || !rectangle.containsRedTile(rectangle.leftBottom())) {
-//                                          return true;
-//                                      }
-//                                      return false;
-//                                  }).toList();
+
+            elligableRectangleList = ElligableFilter.removeRectangleWherePointsAreNotOnAGreenTileLine(elligableRectangleList, redTileList);
+
+
         } while(originalRectangleListSize != elligableRectangleList.size());
 
         elligableRectangleList.sort(Comparator.comparingDouble((Rectangle area) -> area.calculateRectangleSpan()).reversed());

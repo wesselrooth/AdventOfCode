@@ -18,4 +18,17 @@ public class ElligableFilter {
         return  result;
     }
 
+    public static List<Rectangle> removeRectangleWherePointsAreNotOnAGreenTileLine(List<Rectangle> input, List<RedTile> pointList) {
+        List<Rectangle> result = new ArrayList<Rectangle>();
+
+        for(Rectangle rectangle : input) {
+            if (!rectangle.pointIsOnGreenTileLine(rectangle.getLeftTop(), pointList)){
+                continue;
+            }
+            result.add(rectangle);
+        }
+
+        return result;
+    }
+
 }
