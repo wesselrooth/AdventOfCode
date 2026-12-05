@@ -24,22 +24,22 @@ public class StarCollector {
         final InputLoader loader = new InputLoader();
         final List<RedTile> redTileList = loader.loadInputToRedTileList(fileName);
         final AreaCalculator areaCalculator = new AreaCalculator();
-        List<Rectangle> elligableRectangleList = areaCalculator.generateRectangleList(redTileList);
+        List<Rectangle> rectangleList = areaCalculator.generateRectangleList(redTileList);
 
-        int originalRectangleListSize = 0;
+        long startElligableRectangleCount = 0;
+        long endElligableRectangleCount = 0;
+        rectangleList = rectangleList.stream().filter(r -> !r.containsRedTile(redTileList)).toList();
 
         do {
-            originalRectangleListSize = elligableRectangleList.size();
+            startElligableRectangleCount = rectangleList.stream().filter(Rectangle::isElligable).count();
+            rectangleList = ElligableFilter.setElligableWhenAllCornerPointsAreOnAGreenTileLine(rectangleList, redTileList);
 
-            elligableRectangleList = ElligableFilter.removeRectangleWhichContainsRedTiles(elligableRectangleList, redTileList);
+            endElligableRectangleCount = rectangleList.stream().filter(Rectangle::isElligable).count();
 
-            elligableRectangleList = ElligableFilter.removeRectangleWherePointsAreNotOnAGreenTileLine(elligableRectangleList, redTileList);
+        } while(startElligableRectangleCount != endElligableRectangleCount);
 
+        List<Rectangle> resultList = rectangleList.stream().filter(Rectangle::isElligable).sorted(Comparator.comparingDouble(Rectangle::calculateRectangleSpan)).toList();
 
-        } while(originalRectangleListSize != elligableRectangleList.size());
-
-        elligableRectangleList.sort(Comparator.comparingDouble((Rectangle area) -> area.calculateRectangleSpan()).reversed());
-
-        return elligableRectangleList.getFirst().calculateRectangleSpan();
+        return resultList.getLast().calculateRectangleSpan();
     }
 }
