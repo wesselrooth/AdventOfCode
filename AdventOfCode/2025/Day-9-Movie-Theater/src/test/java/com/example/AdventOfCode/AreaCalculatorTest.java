@@ -12,18 +12,41 @@ class AreaCalculatorTest {
 
     @ParameterizedTest
     @CsvSource({
+            // Same point
             "0,0,0,0,1",
+
+            // Horizontal and vertical
             "0,0,0,1,2",
             "0,0,1,0,2",
-            "0,0,1,1,4",
-            "1,1,0,0,4",
             "0,0,0,8,9",
             "0,0,0,10,11",
+
+            // Positive coordinates
+            "0,0,1,1,4",
             "0,0,2,10,33",
+
+            // Reversed coordinates
+            "1,1,0,0,4",
+            "0,10,2,0,33",
+            "2,0,0,10,33",
+
+            // Negative coordinates
             "-1,0,2,10,44",
             "-1,-1,0,0,4",
             "-1,-1,0,10,24",
             "-1,-1,1,1,9",
+            "-10,-10,-5,-5,36",
+            "-10,-5,-5,-10,36",
+
+            // Mixed positive and negative coordinates
+            "-5,-5,5,5,121",
+            "-10,0,10,0,21",
+            "0,-10,0,10,21",
+            "-5,5,5,-5,121",
+
+            // Larger rectangles
+            "0,0,100,100,10201",
+            "-100,-100,100,100,40401"
     })
     void calculateRectangle(int x1, int y1, int x2, int y2, long expected) {
         // Arrange

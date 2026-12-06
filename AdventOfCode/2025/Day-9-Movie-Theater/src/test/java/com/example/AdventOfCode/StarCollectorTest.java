@@ -29,7 +29,7 @@ class StarCollectorTest {
     @ParameterizedTest
     @CsvSource({
             "test-input, 24",
-            "puzzle-input, 0"
+            "puzzle-input, 1465767840"
     })
     void partTwo(String filename, long expected) throws IOException, URISyntaxException {
         // Arrange

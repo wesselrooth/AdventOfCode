@@ -44,57 +44,51 @@ public class Rectangle {
         return areaCalculator.calculateRectangle(leftTop, rightBottom);
     }
 
-    public boolean containsRedTile(List<RedTile> redTileList) {
-        for (RedTile point : redTileList) {
-            if (containsRedTile(point)) {
-                return true;
-            };
+    public boolean isInsidePolygon(List<RedTile> redTileList) {
+        return pointIsInsidePolygon(leftTop, redTileList)
+                && pointIsInsidePolygon(rightTop, redTileList)
+                && pointIsInsidePolygon(leftBottom, redTileList)
+                && pointIsInsidePolygon(rightBottom, redTileList)
+                && !hasPolygonEdgeCrossingRectangle(redTileList);
+    }
+
+    private boolean hasPolygonEdgeCrossingRectangle(List<RedTile> redTileList) {
+
+        for (RedTile current : redTileList) {
+            RedTile next = current.getNextRedTile();
+
+            // Vertical polygon edge
+            if (current.getX() == next.getX()) {
+                boolean crossesX =
+                        current.getX() > leftTop.getX()
+                                && current.getX() < rightTop.getX();
+
+                boolean crossesY =
+                        Math.max(Math.min(current.getY(), next.getY()), leftTop.getY())
+                                < Math.min(Math.max(current.getY(), next.getY()), leftBottom.getY());
+
+                if (crossesX && crossesY) {
+                    return true;
+                }
+            }
+
+            // Horizontal polygon edge
+            if (current.getY() == next.getY()) {
+                boolean crossesY =
+                        current.getY() > leftTop.getY()
+                                && current.getY() < leftBottom.getY();
+
+                boolean crossesX =
+                        Math.max(Math.min(current.getX(), next.getX()), leftTop.getX())
+                                < Math.min(Math.max(current.getX(), next.getX()), rightTop.getX());
+
+                if (crossesX && crossesY) {
+                    return true;
+                }
+            }
         }
+
         return false;
-    }
-
-    public boolean containsRedTile(RedTile current) {
-        int insideSquareCount = 0;
-
-        if ( (current.getX() > leftTop.getX()) & (current.getY() > leftTop.getY()) ) {
-            insideSquareCount++;
-        }
-
-        if ( (current.getX() < rightTop.getX()) & (current.getY() > rightTop.getY()) ) {
-            insideSquareCount++;
-        }
-
-        if ( (current.getX() < rightBottom.getX()) & (current.getY() < rightBottom.getY()) ) {
-            insideSquareCount++;
-        }
-
-        if ( (current.getX() > leftBottom.getX()) & (current.getY() < rightBottom.getY()) ) {
-            insideSquareCount++;
-        }
-
-        return insideSquareCount == 4;
-    }
-
-    public boolean pointExistsInsideSquare(RedTile current) {
-        int insideSquareCount = 0;
-
-        if ( (current.getX() >= leftTop.getX()) & (current.getY() >= leftTop.getY()) ) {
-            insideSquareCount++;
-        }
-
-        if ( (current.getX() <= rightTop.getX()) & (current.getY() >= rightTop.getY()) ) {
-            insideSquareCount++;
-        }
-
-        if ( (current.getX() <= rightBottom.getX()) & (current.getY() >= rightBottom.getY()) ) {
-            insideSquareCount++;
-        }
-
-        if ( (current.getX() >= leftBottom.getX()) & (current.getY() <= rightBottom.getY()) ) {
-            insideSquareCount++;
-        }
-
-        return insideSquareCount == 4;
     }
 
 
@@ -163,18 +157,35 @@ public class Rectangle {
         return ((point.getY() >= current.getY() && point.getY() <= next.getY()) | (point.getY() <= current.getY() && point.getY() >= next.getY()));
     }
 
-    public RedTile getLeftTop() {
-        return leftTop;
+    public boolean pointIsInsidePolygon( RedTile point, List<RedTile> redTileList) {
+
+        // Boundary points are considered inside
+        if (pointIsOnGreenTileLine(point, redTileList)) {
+            return true;
+        }
+
+        boolean inside = false;
+
+        for (RedTile current : redTileList) {
+            RedTile next = current.getNextRedTile();
+
+            boolean intersects = (current.getY() > point.getY()) != (next.getY() > point.getY());
+
+            if (intersects) {
+                double intersectionX =  current.getX()
+                                        + (double) (point.getY() - current.getY())
+                                        * (next.getX() - current.getX())
+                                        / (next.getY() - current.getY());
+
+                if (point.getX() < intersectionX) {
+                    inside = !inside;
+                }
+            }
+        }
+
+        return inside;
     }
-    public RedTile getRightBottom() {
-        return rightBottom;
-    }
-    public RedTile getLeftBottom() {
-        return leftBottom;
-    }
-    public RedTile getRightTop() {
-        return rightTop;
-    }
+
     public void setElligable(boolean elligable) {
         this.elligable  = elligable;
     }

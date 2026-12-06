@@ -15,7 +15,7 @@ public class StarCollector {
         AreaCalculator areaCalculator = new AreaCalculator();
         List<Rectangle> rectangleList = areaCalculator.generateRectangleList(redTileList);
 
-        rectangleList.sort(Comparator.comparingDouble((Rectangle area) -> area.calculateRectangleSpan()).reversed());
+        rectangleList.sort(Comparator.comparingDouble(Rectangle::calculateRectangleSpan).reversed());
 
         return rectangleList.getFirst().calculateRectangleSpan();
     }
@@ -28,17 +28,23 @@ public class StarCollector {
 
         long startElligableRectangleCount = 0;
         long endElligableRectangleCount = 0;
-        rectangleList = rectangleList.stream().filter(r -> !r.containsRedTile(redTileList)).toList();
 
         do {
-            startElligableRectangleCount = rectangleList.stream().filter(Rectangle::isElligable).count();
-            rectangleList = ElligableFilter.setElligableWhenAllCornerPointsAreOnAGreenTileLine(rectangleList, redTileList);
+            startElligableRectangleCount = rectangleList.stream()
+                                                            .filter(Rectangle::isElligable)
+                                                            .count();
+            rectangleList = ElligableFilter
+                                .setElligableWhenAllCornerPointsAreOnAGreenTileLine(
+                                rectangleList, redTileList);
 
-            endElligableRectangleCount = rectangleList.stream().filter(Rectangle::isElligable).count();
+            endElligableRectangleCount = rectangleList.stream()
+                                                        .filter(Rectangle::isElligable)
+                                                        .count();
 
-        } while(startElligableRectangleCount != endElligableRectangleCount);
+        } while (startElligableRectangleCount != endElligableRectangleCount);
 
-        List<Rectangle> resultList = rectangleList.stream().filter(Rectangle::isElligable).sorted(Comparator.comparingDouble(Rectangle::calculateRectangleSpan)).toList();
+        List<Rectangle> resultList = rectangleList.stream()
+                .filter(Rectangle::isElligable).sorted(Comparator.comparingLong(Rectangle::calculateRectangleSpan)).toList();
 
         return resultList.getLast().calculateRectangleSpan();
     }
