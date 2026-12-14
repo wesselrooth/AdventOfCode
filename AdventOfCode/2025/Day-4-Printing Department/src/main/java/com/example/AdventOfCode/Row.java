@@ -7,10 +7,6 @@ public class Row {
 
     List<Icon> rowContent = new ArrayList<>();
 
-    public Row(){
-
-    }
-
     public void addIcon(Icon icon){
         rowContent.add(icon);
     }
