@@ -5,11 +5,7 @@ import java.util.List;
 
 public class Grid {
 
-    private List<Row> rows = new ArrayList<>();
-
-    public Grid(){
-
-    }
+    private final List<Row> rows = new ArrayList<>();
 
     public void addRow(Row row){
         rows.add(row);

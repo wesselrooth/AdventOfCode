@@ -4,8 +4,8 @@ public class Icon {
 
     private String symbol;
 
-    private int x;
-    private int y;
+    private final int x;
+    private final int y;
 
     public Icon(String symbol,int x, int y){
         this.x = x;

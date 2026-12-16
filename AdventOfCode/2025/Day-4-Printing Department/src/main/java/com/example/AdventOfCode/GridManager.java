@@ -6,59 +6,59 @@ public class GridManager {
 
         int adjectCount = 0;
         AdjectDetector adjectDetector = new AdjectDetector();
-        if (adjectDetector.adjectAbove(grid,iconToCheck)){
+        if (adjectDetector.adjectAbove(grid, iconToCheck)) {
             adjectCount++;
         }
-        if (adjectDetector.adjectAboveRight(grid,iconToCheck)){
+        if (adjectDetector.adjectAboveRight(grid, iconToCheck)) {
             adjectCount++;
         }
-        if (adjectDetector.adjectRight(grid,iconToCheck)){
+        if (adjectDetector.adjectRight(grid, iconToCheck)) {
             adjectCount++;
         }
-        if (adjectDetector.adjectRightBelow(grid,iconToCheck)){
+        if (adjectDetector.adjectRightBelow(grid, iconToCheck)) {
             adjectCount++;
         }
-        if (adjectDetector.adjectBelow(grid,iconToCheck)){
+        if (adjectDetector.adjectBelow(grid, iconToCheck)) {
             adjectCount++;
         }
-        if (adjectDetector.adjectBelowLeft(grid,iconToCheck)){
+        if (adjectDetector.adjectBelowLeft(grid, iconToCheck)) {
             adjectCount++;
         }
-        if (adjectDetector.adjectLeft(grid,iconToCheck)){
+        if (adjectDetector.adjectLeft(grid, iconToCheck)) {
             adjectCount++;
         }
-        if (adjectDetector.adjectLeftAbove(grid,iconToCheck)) {
+        if (adjectDetector.adjectLeftAbove(grid, iconToCheck)) {
             adjectCount++;
         }
         return adjectCount < adjectLimit;
     }
 
-    public long calculateRollsAccessible(Grid grid){
+    public long calculateRollsAccessible(Grid grid) {
         long amountOfRollsAccessible = 0;
-        long totalamount = 0;
+        long totalAmount = 0;
 
         do {
             amountOfRollsAccessible = 0;
             for (int y = 0; y < grid.getRows().size(); y++) {
                 Row row = grid.getRow(y);
-                for (Icon icon: row.getRowContent()) {
-                    if (icon.getSymbol().equals("@")){
-                        if (isRollAccessibleForForkLift(grid,icon,4)) {
+                for (Icon icon : row.getRowContent()) {
+                    if (icon.getSymbol().equals("@")) {
+                        if (isRollAccessibleForForkLift(grid, icon, 4)) {
                             row.getRowContent().get(icon.getX()).setSymbol("X");
                             amountOfRollsAccessible++;
-                            totalamount++;
+                            totalAmount++;
                         }
                     }
                 }
             }
 
-        }while (amountOfRollsAccessible != 0);
+        } while (amountOfRollsAccessible != 0);
 
-        return totalamount;
+        return totalAmount;
 
     }
 
-    public Row changeRollToCros(Row row, Icon icon) {
+    public Row changeRollToCross(Row row, Icon icon) {
         row.getRowContent().get(icon.getX()).setSymbol("X");
         return row;
     }
