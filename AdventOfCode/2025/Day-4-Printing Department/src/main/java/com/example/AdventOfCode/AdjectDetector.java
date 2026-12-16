@@ -20,12 +20,7 @@ public class AdjectDetector {
             return false;
         }
         Icon aboveRight = rowAbove.getItem(icon.getX() + 1);
-        if (aboveRight.getSymbol().equals("@")){
-            return true;
-        }
-
-
-        return false;
+        return aboveRight.getSymbol().equals("@");
     }
 
     public boolean adjectRight(Grid grid, Icon icon) {
