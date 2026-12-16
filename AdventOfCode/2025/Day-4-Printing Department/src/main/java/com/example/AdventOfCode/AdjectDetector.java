@@ -3,26 +3,26 @@ package com.example.AdventOfCode;
 public class AdjectDetector {
 
     public boolean adjectAbove(Grid grid,Icon icon) {
-        if (!(icon.getY() == 0)){
-            Row rowAbove = grid.getRow(icon.getY() - 1 );
-            Icon iconAbove = rowAbove.getItem(icon.getX());
-            if (iconAbove.getSymbol().equals("@")){
-                return true;
-            }
+        if (icon.getY() == 0) {
+            return false;
         }
-        return false;
+        Row rowAbove = grid.getRow(icon.getY() - 1 );
+        Icon iconAbove = rowAbove.getItem(icon.getX());
+        return iconAbove.getSymbol().equals("@");
     }
 
     public boolean adjectAboveRight(Grid grid, Icon icon) {
-        if (!(icon.getY() == 0)){
-            Row rowAbove = grid.getRow(icon.getY() - 1 );
-            if (!(icon.getX() + 1 >= rowAbove.getRowContent().size())) {
-                Icon aboveRight = rowAbove.getItem(icon.getX() + 1);
-                if (aboveRight.getSymbol().equals("@")){
-                    return true;
-                }
+        if (icon.getY() == 0) {
+            return false;
+        }
+        Row rowAbove = grid.getRow(icon.getY() - 1 );
+        if (!(icon.getX() + 1 >= rowAbove.getRowContent().size())) {
+            Icon aboveRight = rowAbove.getItem(icon.getX() + 1);
+            if (aboveRight.getSymbol().equals("@")){
+                return true;
             }
         }
+
         return false;
     }
 
@@ -38,27 +38,32 @@ public class AdjectDetector {
     }
 
     public boolean adjectRightBelow(Grid grid, Icon icon) {
-        if (!(icon.getY() + 1 >= grid.getRows().size())) {
-            Row nextRow = grid.getRow(icon.getY() + 1);
+        if (icon.getY() + 1 >= grid.getRows().size()) {
+            return false;
+        }
 
-            if (!(icon.getX() + 1 >= grid.getRows().size())) {
-                Icon iconBelowRight = nextRow.getItem(icon.getX() + 1);
-                if (iconBelowRight.getSymbol().equals("@")) {
-                    return true;
-                }
+        Row nextRow = grid.getRow(icon.getY() + 1);
+        if (!(icon.getX() + 1 >= grid.getRows().size())) {
+            Icon iconBelowRight = nextRow.getItem(icon.getX() + 1);
+            if (iconBelowRight.getSymbol().equals("@")) {
+                return true;
             }
         }
+
         return false;
     }
 
     public boolean adjectBelow(Grid grid, Icon icon) {
-        if (!(icon.getY() + 1 >= grid.getRows().size())) {
-            Row nextRow = grid.getRow(icon.getY() + 1);
-            Icon iconBelow = nextRow.getItem(icon.getX());
-            if (iconBelow.getSymbol().equals("@")) {
-                return true;
-            }
+        if (icon.getY() + 1 >= grid.getRows().size()) {
+            return false;
         }
+
+        Row nextRow = grid.getRow(icon.getY() + 1);
+        Icon iconBelow = nextRow.getItem(icon.getX());
+        if (iconBelow.getSymbol().equals("@")) {
+            return true;
+        }
+
         return false;
     }
 
