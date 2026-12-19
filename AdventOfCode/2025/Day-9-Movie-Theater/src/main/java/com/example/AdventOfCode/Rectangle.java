@@ -169,7 +169,7 @@ public class Rectangle {
         for (RedTile current : redTileList) {
             RedTile next = current.getNextRedTile();
 
-            boolean intersects = (current.getY() > point.getY()) != (next.getY() > point.getY());
+            boolean intersects = intersectsImaginaryHorizontalLine(point,current,next);
 
             if (intersects) {
                 double intersectionX =  current.getX()
@@ -184,6 +184,10 @@ public class Rectangle {
         }
 
         return inside;
+    }
+
+    private boolean intersectsImaginaryHorizontalLine(RedTile point, RedTile current, RedTile next) {
+        return (current.getY() > point.getY()) != (next.getY() > point.getY());
     }
 
     public void setElligable(boolean elligable) {
