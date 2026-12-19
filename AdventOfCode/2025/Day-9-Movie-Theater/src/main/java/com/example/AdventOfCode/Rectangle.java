@@ -172,12 +172,18 @@ public class Rectangle {
             boolean intersects = intersectsImaginaryHorizontalLine(point,current,next);
 
             if (intersects) {
-                double intersectionX =  current.getX()
-                                        + (double) (point.getY() - current.getY())
-                                        * (next.getX() - current.getX())
-                                        / (next.getY() - current.getY());
 
-                if (point.getX() < intersectionX) {
+                double yDifferenceToPoint = point.getY() - current.getY();
+                double totalYDistance = next.getY() - current.getY();
+                double yDifPercentage = yDifferenceToPoint / totalYDistance;
+                double xDifferenceToPoint = point.getX() - current.getX();
+                double movedXSpot = yDifPercentage * xDifferenceToPoint;
+                double intersectionX = movedXSpot + current.getX();
+                /*
+                 Check if the new intersection point is on the right side of a point,
+                 because we make straight horizonal line to the RIGHT
+                 */
+                if (intersectionX > point.getX()) {
                     inside = !inside;
                 }
             }
