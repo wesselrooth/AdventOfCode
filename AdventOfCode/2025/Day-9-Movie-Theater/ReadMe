@@ -1,0 +1,34 @@
+Oplossingsrichting:
+
+Verbind de redTiles die op dezelfde X/Y as zitten met elkaar.
+Dit is de GreenTile-lijn
+
+Pak een OppositeCorner Object en bereken de hoek coordinaten van het vierkant.
+
+Voor ieder viekant,
+    - is een van de coordinaten binnen het vierkant groen, dan valt deze af
+
+Vanaf iedere hoek van een vierkant:
+
+    Bevindt het hoekpunt zich op een GreenTile-lijn
+    - hoek is mogelijk elligable
+
+    Loopt er een onafgebroken GreenTile-lijn naar zijn naasten hoekpunten
+        - Ja: hoek is elligable om een GreenTile te zijn.
+
+    Zijn er 3 hoeken elligable om een area te maken, dan wordt de 4e het ook, en is de area goedgekeurd
+        - Nee sla over
+
+Dit gaat door tot dat het aantal oppositid corner die mogelijk geschikt zijn om een area van te maken glijk blijft. Deze zijn niet geschikt
+
+----
+
+2e gedachte
+
+Als je een vierkant van de tegenovergestelde kanten berekend, dan moet ieder hoekpunt op een 'elligable' plek staan.
+Een als een berekend hoekpunt binnen het totale vak valt is het goed, is het niet het geval sla deze over.
+
+todo:
+ - bereken green-tile lijnen tussen connecting red-tiles
+ - bepaal of een punt op de green-tile lin staat
+ - bepaal of een greentile in een vierkant zit
