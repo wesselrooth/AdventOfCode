@@ -24,10 +24,16 @@ public class ContainerManager {
         return result;
     }
 
-    public List<Map.Entry<Long, Long>> sortMapBasedOnValue(Map<Long, Long> input ) {
+    public List<Map.Entry<Long, Long>> sortMapBasedOnValueReversed(Map<Long, Long> input ) {
         List<Map.Entry<Long, Long>> list = new ArrayList<>(input.entrySet());
         list.sort(Map.Entry.comparingByValue());
         return list.reversed();
+    }
+
+    public List<Map.Entry<Long, Long>> sortMapBasedOnValue(Map<Long, Long> input ) {
+        List<Map.Entry<Long, Long>> list = new ArrayList<>(input.entrySet());
+        list.sort(Map.Entry.comparingByValue());
+        return list;
     }
 
 }

@@ -23,4 +23,18 @@ class StarCollectorTest {
         // Asset
         assertEquals(expected,result);
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "test-input,193050",
+            "puzzle-input,0",
+    })
+    void partTwo(String filename,long expected) throws URISyntaxException, IOException {
+        // Arrange
+        StarCollector starCollector = new StarCollector();
+        // Act
+        long result = starCollector.partTwo(filename);
+        // Asset
+        assertEquals(expected,result);
+    }
 }
