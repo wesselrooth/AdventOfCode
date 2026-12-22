@@ -1,0 +1,8 @@
+Oplossingsrichting deel 2
+
+Begin bij de begin letter.
+Loop door de lijst
+    - Vindt de waarde met de hoogste afstand
+    - Voeg de letter met de hoogste afstand toe aan de lijst
+    - Ga door naar de volgende
+

@@ -1,7 +1,9 @@
 package com.example.AdventOfCode;
 
+import com.example.AdventOfCode.inputHelper.InputHelper;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.util.List;
@@ -68,5 +70,20 @@ class ProgramManagerTest {
                 Arguments.of(WayPoint.VIOLET, WayPoint.BLUE, 5),
                 Arguments.of(WayPoint.VIOLET, WayPoint.VIOLET, 6)
         );
+    }
+
+    @ParameterizedTest
+    @CsvSource({"ror,rro"})
+    void rearrangeListOfWayPoints(String input, String expectedOutput) {
+        // Arrange
+        List<WayPoint> inputList = InputHelper.convertStringToListOfWayPoints(input);
+        List<WayPoint> expected = InputHelper.convertStringToListOfWayPoints(expectedOutput);
+        ProgramManager manager = new ProgramManager(List.of(WayPoint.values()));
+
+        // Act
+        List<WayPoint> result = manager.rearrangeWayPointList(inputList);
+
+        // Assert
+        assertTrue(expected.equals(result));
     }
 }

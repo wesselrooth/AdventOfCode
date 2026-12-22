@@ -24,13 +24,21 @@ public class InputHelper {
         List<WayPoint> resultList = new ArrayList<>();
 
         for (String line : lines) {
-            String[] icons = line.split("");
-            for (String icon: icons) {
-                WayPoint wayPoint = WayPoint.fromChar(icon.charAt(0));
-                resultList.add(wayPoint);
-            }
+
+            resultList.addAll(convertStringToListOfWayPoints(line));
         }
         return resultList;
+    }
+
+    public static List<WayPoint> convertStringToListOfWayPoints(String program){
+        String[] icons = program.split("");
+
+        List<WayPoint> resultList = new ArrayList<>();
+        for (String icon: icons) {
+            WayPoint wayPoint = WayPoint.fromChar(icon.charAt(0));
+            resultList.add(wayPoint);
+        }
+        return  resultList;
     }
 
 }

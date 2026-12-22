@@ -34,4 +34,8 @@ public class ProgramManager {
 
         return totalDistance;
     }
+
+    public List<WayPoint> rearrangeWayPointList(List<WayPoint> wayPoints) {
+        return null;
+    }
 }

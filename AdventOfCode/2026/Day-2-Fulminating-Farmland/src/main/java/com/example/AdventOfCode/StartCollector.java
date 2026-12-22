@@ -12,7 +12,6 @@ public class StartCollector {
         List<WayPoint> wayPoints = InputHelper.convertFileToWayPoints(fileName);
         ProgramManager manager =  new ProgramManager(List.of(WayPoint.values()));
         return manager.runProgram(wayPoints);
-
     }
 
 }
