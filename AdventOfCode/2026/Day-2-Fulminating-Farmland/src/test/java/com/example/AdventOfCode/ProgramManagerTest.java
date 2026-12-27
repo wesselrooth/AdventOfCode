@@ -6,6 +6,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -73,17 +74,28 @@ class ProgramManagerTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"ror,rro"})
+    @CsvSource({
+            "ror, rro",
+            "rybryb, rrbbyy",
+            "rrr, rrr",
+            "ooo, ooo",
+            "rryybb, rrbbyy",
+            "rrrbbb, rrrbbb",
+            "yyrroo, rrooyy",
+            "vvvvvv, vvvvvv",
+            "vrvbvg, rvvvbg"
+    })
     void rearrangeListOfWayPoints(String input, String expectedOutput) {
         // Arrange
         List<WayPoint> inputList = InputHelper.convertStringToListOfWayPoints(input);
         List<WayPoint> expected = InputHelper.convertStringToListOfWayPoints(expectedOutput);
         ProgramManager manager = new ProgramManager(List.of(WayPoint.values()));
+        List<WayPoint> output = new ArrayList<>();
 
         // Act
-        List<WayPoint> result = manager.rearrangeWayPointList(inputList);
+        List<WayPoint> result =  manager.rearrangeWayPointList(WayPoint.RED, output, inputList);
 
         // Assert
-        assertTrue(expected.equals(result));
+        assertEquals(expected, result);
     }
 }

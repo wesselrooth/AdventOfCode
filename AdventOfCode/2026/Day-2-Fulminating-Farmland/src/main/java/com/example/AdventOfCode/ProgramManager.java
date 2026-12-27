@@ -1,5 +1,6 @@
 package com.example.AdventOfCode;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ProgramManager {
@@ -35,7 +36,39 @@ public class ProgramManager {
         return totalDistance;
     }
 
-    public List<WayPoint> rearrangeWayPointList(List<WayPoint> wayPoints) {
-        return null;
+    public List<WayPoint> rearrangeWayPointList(WayPoint start, List<WayPoint> reArrangedOutput, List<WayPoint> program) {
+
+        WayPoint highest = null;
+        long highestDistance = 0;
+
+        for (WayPoint wayPoint : program) {
+            long distance = calculateDistance(start, wayPoint);
+
+            if (highest == null) {
+                highest = wayPoint;
+                highestDistance = distance;
+                continue;
+            }
+
+            if (distance > highestDistance) {
+                highestDistance = distance;
+                highest = wayPoint;
+            }
+        }
+
+        reArrangedOutput = rearrangeList(highest, reArrangedOutput,program);
+        WayPoint newStart = reArrangedOutput.getLast();
+        if(program.stream().anyMatch(x -> !x.equals(newStart))) {
+            reArrangedOutput =  rearrangeWayPointList(newStart, reArrangedOutput,program);
+        } else {
+            reArrangedOutput.addAll(program);
+        }
+        return reArrangedOutput;
     }
+    private List<WayPoint> rearrangeList(WayPoint highest, List<WayPoint> output, List<WayPoint> program) {
+        program.stream().filter(x -> x.name().equals(highest.name())).forEach(output::add);
+        program.removeIf(x -> x.name().equals(highest.name()));
+        return output;
+    }
+
 }
